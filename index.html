@@ -5,847 +5,142 @@
   <title>Shimboot Debian para Chromebook – Clashrom</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg: #020617;
-      --card: #020617;
-      --accent: #22c55e;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
     body {
-      background: radial-gradient(circle at top, #0f172a 0, #020617 55%, #000 100%);
-      color: var(--text);
-      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
     }
-
     header {
-      padding: 1.5rem 1.75rem;
+      padding: 1.2rem 2rem;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 0;
-      backdrop-filter: blur(16px);
-      background: linear-gradient(to bottom, rgba(15,23,42,0.95), rgba(15,23,42,0.4), transparent);
-      z-index: 20;
-      border-bottom: 1px solid rgba(148,163,184,0.2);
-    }
-
-    .logo {
-      display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 0.9rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
     }
-
-    .logo-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: conic-gradient(from 180deg, #22c55e, #22d3ee, #6366f1, #22c55e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #0b1120;
-      font-weight: 900;
-      font-size: 0.9rem;
-      box-shadow: 0 0 18px rgba(56,189,248,0.7);
-    }
-
     nav a {
-      color: var(--muted);
+      margin-left: 1rem;
+      color: #cbd5e1;
       text-decoration: none;
-      margin-left: 1.25rem;
       font-size: 0.9rem;
-      transition: color 0.2s, transform 0.2s;
     }
-
     nav a:hover {
-      color: #e5e7eb;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: white;
-      border-radius: 999px;
-      padding: 0.7rem 1.4rem;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      box-shadow: 0 12px 30px rgba(37,99,235,0.45);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn {
+      background: #2563eb;
+      padding: 0.7rem 1.3rem;
+      border-radius: 6px;
+      color: white;
       text-decoration: none;
-      white-space: nowrap;
+      font-weight: bold;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px rgba(37,99,235,0.6);
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    }
-
-    .btn-ghost {
-      border-radius: 999px;
-      padding: 0.7rem 1.2rem;
-      border: 1px solid rgba(148,163,184,0.4);
-      background: rgba(15,23,42,0.7);
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(15,23,42,0.95);
-      border-color: rgba(148,163,184,0.8);
-      color: #e5e7eb;
-      transform: translateY(-1px);
-    }
-
     main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2.5rem 1.75rem 4rem;
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
     }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
-      gap: 2.5rem;
-      align-items: center;
-      margin-top: 1.5rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid rgba(52,211,153,0.5);
-      background: rgba(15,23,42,0.9);
-      color: #bbf7d0;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 1rem;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #22c55e;
-      box-shadow: 0 0 12px rgba(34,197,94,0.9);
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 4vw, 3.1rem);
-      line-height: 1.05;
-      margin-bottom: 0.9rem;
-    }
-
     h1 span {
-      background: linear-gradient(135deg, #60a5fa, #22c55e);
-      -webkit-background-clip: text;
-      color: transparent;
+      color: #60a5fa;
     }
-
-    .hero-subtitle {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 32rem;
-      line-height: 1.6;
-      margin-bottom: 1.4rem;
+    .section {
+      margin-top: 3rem;
     }
-
-    .price-tag {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.25rem;
-      margin-bottom: 1.4rem;
+    .card {
+      background: #1e293b;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      margin-top: 1rem;
     }
-
-    .price-main {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #f9fafb;
-    }
-
-    .price-eur {
-      font-size: 1.1rem;
-      color: #e5e7eb;
-    }
-
-    .price-note {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .hero-meta span::before {
-      content: "●";
-      font-size: 0.55rem;
-      color: #4ade80;
-    }
-
-    .hero-card {
-      border-radius: 1.5rem;
-      padding: 1.6rem;
-      background: radial-gradient(circle at top left, rgba(59,130,246,0.35), transparent 55%),
-                  radial-gradient(circle at bottom right, rgba(34,197,94,0.35), transparent 55%),
-                  rgba(15,23,42,0.95);
-      border: 1px solid rgba(148,163,184,0.4);
-      box-shadow: 0 24px 60px rgba(15,23,42,0.9);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top, rgba(248,250,252,0.08), transparent 60%);
-      mix-blend-mode: soft-light;
-      pointer-events: none;
-    }
-
-    .hero-card-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.1rem;
-    }
-
-    .chip {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: #cbd5f5;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid rgba(148,163,184,0.6);
-      background: rgba(15,23,42,0.9);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(22,163,74,0.15);
-      color: #bbf7d0;
-      border: 1px solid rgba(34,197,94,0.6);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #22c55e;
-      box-shadow: 0 0 10px rgba(34,197,94,0.9);
-    }
-
-    .screen {
-      border-radius: 1rem;
-      border: 1px solid rgba(148,163,184,0.5);
-      background: radial-gradient(circle at top left, #020617, #020617 40%, #020617 100%);
-      padding: 0.9rem;
-      margin-bottom: 1.1rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .screen-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.7rem;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .dots {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(148,163,184,0.6);
-    }
-
-    .dot.red { background: #f97373; }
-    .dot.yellow { background: #facc15; }
-    .dot.green { background: #4ade80; }
-
-    .screen-body {
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: 0.78rem;
-      line-height: 1.5;
-      color: #e5e7eb;
-      background: radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 55%);
-      border-radius: 0.7rem;
-      padding: 0.9rem;
-      border: 1px solid rgba(51,65,85,0.9);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .screen-body::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(rgba(15,23,42,0.4) 1px, transparent 1px);
-      background-size: 100% 18px;
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    .screen-line {
-      position: relative;
-      z-index: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .screen-line span {
-      color: #4ade80;
-    }
-
-    .toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 0.8rem;
-    }
-
-    .toggle-pill {
-      width: 52px;
-      height: 24px;
-      border-radius: 999px;
-      background: rgba(15,23,42,0.9);
-      border: 1px solid rgba(148,163,184,0.7);
-      padding: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      position: relative;
-    }
-
-    .toggle-knob {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #22c55e, #22d3ee);
-      box-shadow: 0 0 12px rgba(34,197,94,0.9);
-    }
-
-    .toggle-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.6rem;
-    }
-
-    .steps {
-      margin-top: 3.5rem;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-
-    .step-card {
-      background: rgba(15,23,42,0.9);
-      border-radius: 1.1rem;
-      padding: 1.2rem;
-      border: 1px solid rgba(148,163,184,0.4);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .step-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top, rgba(59,130,246,0.18), transparent 60%);
-      opacity: 0.9;
-      pointer-events: none;
-    }
-
-    .step-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    .step-number {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      border: 1px solid rgba(148,163,184,0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      color: #cbd5f5;
-      margin-bottom: 0.7rem;
-      background: rgba(15,23,42,0.9);
-    }
-
-    .step-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-
-    .step-text {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .section-title {
-      margin-top: 3.5rem;
-      margin-bottom: 1rem;
-      font-size: 1.4rem;
-    }
-
-    .section-subtitle {
-      font-size: 0.9rem;
-      color: var(--muted);
-      max-width: 32rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.4rem;
-    }
-
-    .feature {
-      background: rgba(15,23,42,0.9);
-      border-radius: 1rem;
-      padding: 1rem;
-      border: 1px solid rgba(148,163,184,0.4);
-      font-size: 0.85rem;
-    }
-
-    .feature h3 {
-      font-size: 0.9rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .feature p {
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .feature-tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: #a5b4fc;
-      margin-bottom: 0.25rem;
-    }
-
-    .cta {
-      margin-top: 3.5rem;
-      padding: 1.6rem 1.4rem;
-      border-radius: 1.2rem;
-      border: 1px solid rgba(148,163,184,0.5);
-      background: radial-gradient(circle at right, rgba(59,130,246,0.35), transparent 55%),
-                  rgba(15,23,42,0.95);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .cta-text {
-      font-size: 0.9rem;
-      color: var(--muted);
-      max-width: 30rem;
-    }
-
-    .cta-title {
-      font-size: 1.1rem;
-      margin-bottom: 0.3rem;
-      color: #e5e7eb;
-    }
-
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      align-items: center;
-    }
-
-    .cta-note {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
     footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 1.5rem 1.75rem 2.5rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      border-top: 1px solid rgba(30,64,175,0.5);
-      margin-top: 2rem;
-    }
-
-    footer span strong {
-      color: #e5e7eb;
-    }
-
-    @media (max-width: 880px) {
-      header {
-        padding-inline: 1.25rem;
-      }
-
-      main {
-        padding-inline: 1.25rem;
-      }
-
-      .hero {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .hero-card {
-        order: -1;
-      }
-
-      .steps {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .features {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .cta {
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 600px) {
-      nav {
-        display: none;
-      }
-
-      h1 {
-        font-size: 2.1rem;
-      }
-
-      .hero-card {
-        margin-top: 0.5rem;
-      }
+      margin-top: 3rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: #94a3b8;
+      border-top: 1px solid #334155;
     }
   </style>
 </head>
+
 <body>
   <header>
-    <div class="logo">
-      <div class="logo-icon">C</div>
-      <span>Clashrom Lab</span>
-    </div>
+    <div><strong>Clashrom Lab</strong></div>
     <nav>
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#caracteristicas">Qué incluye</a>
-      <a href="#comprar">Comprar</a>
+      <a href="#funcion">Funcionamiento</a>
+      <a href="#incluye">Contenido</a>
+      <a href="#contacto">Solicitar</a>
     </nav>
-    <a href="#comprar" class="btn-primary">Conseguir Shimboot</a>
+    <a class="btn" href="#contacto">Solicitar</a>
   </header>
 
   <main>
-    <section class="hero">
-      <div>
-        <div class="badge">
-          <div class="badge-dot"></div>
-          <span>Especial para Chromebooks del insti</span>
-        </div>
-        <h1>
-          Convierte tu Chromebook en un <span>doble sistema</span> con Debian.
-        </h1>
-        <p class="hero-subtitle">
-          Arranca tu Chromebook en Debian para usar más apps, juegos y herramientas, y vuelve a ChromeOS cuando quieras.
-          Todo instalado y configurado por el equipo <strong>Clashrom</strong> directamente en tu centro.
-        </p>
+    <h1>Instalación de <span>Shimboot Debian</span> para Chromebooks</h1>
+    <p>
+      Servicio de instalación de un entorno Debian ejecutado desde USB, configurado específicamente para
+      dispositivos Chromebook del centro educativo. Permite disponer de un sistema alternativo para tareas
+      académicas, programación, ofimática y proyectos personales, manteniendo intacto ChromeOS.
+    </p>
 
-        <div class="price-tag">
-          <div>
-            <span class="price-main">5</span><span class="price-eur">€</span>
-          </div>
-          <div class="price-note">
-            pago único · tú traes el USB · nosotros lo dejamos listo para usar
-          </div>
-        </div>
+    <div class="card">
+      <h2>Precio del servicio</h2>
+      <p><strong>5 €</strong> — El alumnado aporta su propio USB. La instalación se realiza presencialmente.</p>
+    </div>
 
-        <div class="hero-actions">
-          <a href="#comprar" class="btn-primary">
-            Reservar instalación
-            <span>→</span>
-          </a>
-          <a href="#caracteristicas" class="btn-ghost">
-            Ver todo lo que incluye
-          </a>
-        </div>
+    <div id="funcion" class="section">
+      <h2>Cómo funciona</h2>
 
-        <div class="hero-meta">
-          <span>Sin abrir el Chromebook</span>
-          <span>Cambias entre Debian y ChromeOS</span>
-          <span>Configurado por Clashrom</span>
-        </div>
+      <div class="card">
+        <h3>1. Entrega del USB y registro</h3>
+        <p>El alumnado entrega un USB (mínimo recomendado: 16 GB) y se registra para la instalación.</p>
       </div>
 
-      <div class="hero-card">
-        <div class="hero-card-inner">
-          <div class="card-header">
-            <div class="chip">Shimboot Debian · Chromebook</div>
-            <div class="status-pill">
-              <div class="status-dot"></div>
-              Instalaciones activas en el insti
-            </div>
-          </div>
-
-          <div class="screen">
-            <div class="screen-header">
-              <div class="dots">
-                <div class="dot red"></div>
-                <div class="dot yellow"></div>
-                <div class="dot green"></div>
-              </div>
-              <span>clashrom@chromebook:~</span>
-            </div>
-            <div class="screen-body">
-              <div class="screen-line">$ sudo clashrom-shimboot install</div>
-              <div class="screen-line">› Detectando Chromebook... <span>[OK]</span></div>
-              <div class="screen-line">› Preparando USB del alumno... <span>[OK]</span></div>
-              <div class="screen-line">› Instalando Debian optimizado para clase y ocio... <span>[OK]</span></div>
-              <div class="screen-line">› Atajos para cambiar entre Debian y ChromeOS... <span>[OK]</span></div>
-              <div class="screen-line">› Configuración final por el equipo Clashrom... <span>[LISTO]</span></div>
-            </div>
-          </div>
-
-          <div class="toggle">
-            <div class="toggle-pill">
-              <div class="toggle-knob"></div>
-            </div>
-            Cambia de sistema en el arranque
-          </div>
-          <div class="toggle-labels">
-            <span>Debian</span>
-            <span>ChromeOS</span>
-          </div>
-
-          <div class="card-footer">
-            <span>Solo necesitas traer tu USB al insti</span>
-            <span>Tiempo medio de instalación: ~15–20 min</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="como-funciona">
-      <h2 class="section-title">Cómo funciona en 3 pasos</h2>
-      <p class="section-subtitle">
-        Tú pones el USB, nosotros hacemos la magia. No tienes que tocar nada raro ni abrir el Chromebook.
-      </p>
-
-      <div class="steps">
-        <div class="step-card">
-          <div class="step-inner">
-            <div class="step-number">1</div>
-            <div class="step-title">Trae tu USB y los 5€</div>
-            <p class="step-text">
-              Necesitas un USB (recomendado 16&nbsp;GB o más). Lo traes al insti junto con los
-              <strong>5€</strong> y hablamos con el equipo <strong>Clashrom</strong> para apuntarte en la lista.
-            </p>
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div class="step-inner">
-            <div class="step-number">2</div>
-            <div class="step-title">Instalamos Shimboot Debian</div>
-            <p class="step-text">
-              Preparamos tu USB con Debian optimizado para Chromebook y lo dejamos listo para arrancar.
-              Configuramos drivers, rendimiento y las apps básicas para clase y tiempo libre.
-            </p>
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div class="step-inner">
-            <div class="step-number">3</div>
-            <div class="step-title">Arranca y elige sistema</div>
-            <p class="step-text">
-              Al encender tu Chromebook podrás elegir si arrancar en <strong>Debian</strong> o en
-              <strong>ChromeOS</strong>. Así usas el sistema que más te convenga en cada momento.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="caracteristicas">
-      <h2 class="section-title">Qué incluye Shimboot Debian de Clashrom</h2>
-      <p class="section-subtitle">
-        No es solo “otro sistema operativo”. Es un entorno completo preparado para estudiar, crear contenido,
-        jugar y experimentar con Linux sin romper nada de tu Chromebook.
-      </p>
-
-      <div class="features">
-        <div class="feature">
-          <div class="feature-tag">Doble sistema</div>
-          <h3>Cambia entre Debian y ChromeOS</h3>
-          <p>
-            Arranca en Debian cuando quieras más libertad de programas y vuelve a ChromeOS para seguir usando
-            todo lo del insti. Tú decides en cada inicio qué sistema usar.
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-tag">Listo para usar</div>
-          <h3>Configurado por el equipo Clashrom</h3>
-          <p>
-            Dejamos Debian con la interfaz pulida, atajos útiles, apps básicas instaladas y todo probado en
-            Chromebooks del propio instituto. No tienes que saber de Linux para usarlo.
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-tag">Más posibilidades</div>
-          <h3>Apps, juegos y herramientas extra</h3>
-          <p>
-            Aprovecha el modo Debian para usar más programas de escritorio, emuladores, editores y herramientas
-            creativas que normalmente no tienes en ChromeOS.
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-tag">Sin abrir el portátil</div>
-          <h3>Todo desde el USB</h3>
-          <p>
-            El sistema se prepara en tu USB, sin desmontar nada del Chromebook. Es una forma segura de probar
-            Linux y aprender sin tocar el sistema original.
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-tag">Pensado para clase</div>
-          <h3>Estudio + ocio equilibrados</h3>
-          <p>
-            Incluimos herramientas útiles para apuntes, programación, ofimática y proyectos, además de opciones
-            para tu tiempo libre, siempre respetando las normas del centro.
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-tag">Soporte local</div>
-          <h3>Hablas con nosotros en el insti</h3>
-          <p>
-            Si tienes dudas, puedes hablar directamente con el equipo <strong>Clashrom</strong> en el instituto.
-            No es un producto anónimo de internet: lo montamos y lo mantenemos nosotros.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="comprar" class="cta">
-      <div>
-        <div class="cta-title">¿Quieres tu Shimboot Debian en el Chromebook?</div>
-        <p class="cta-text">
-          Apúntate con el equipo <strong>Clashrom</strong> en el insti, trae tu USB y los
-          <strong>5€</strong>. Te reservamos un hueco para instalarlo y te explicamos cómo arrancar en Debian
-          o ChromeOS cuando quieras.
+      <div class="card">
+        <h3>2. Preparación del entorno Debian</h3>
+        <p>
+          El equipo Clashrom prepara el USB con una versión optimizada de Debian, configurada para un uso
+          académico y general, asegurando compatibilidad con los Chromebooks del centro.
         </p>
       </div>
-      <div class="cta-actions">
-        <a href="#como-funciona" class="btn-primary">
-          Ver pasos y requisitos
-        </a>
-        <div class="cta-note">
-          Pregunta por <strong>Clashrom</strong> en clase o en los pasillos para apuntarte a la lista.
-        </div>
+
+      <div class="card">
+        <h3>3. Arranque dual</h3>
+        <p>
+          Al iniciar el dispositivo, el alumnado podrá seleccionar si desea arrancar en ChromeOS o en Debian,
+          sin modificar el sistema original del Chromebook.
+        </p>
       </div>
-    </section>
+    </div>
+
+    <div id="incluye" class="section">
+      <h2>Qué incluye el servicio</h2>
+
+      <div class="card">
+        <ul>
+          <li>Entorno Debian configurado y optimizado para Chromebook.</li>
+          <li>Aplicaciones esenciales para estudio, programación y productividad.</li>
+          <li>Compatibilidad con ChromeOS sin alterar su funcionamiento.</li>
+          <li>Asistencia básica del equipo Clashrom en el centro educativo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="contacto" class="section">
+      <h2>Solicitar instalación</h2>
+      <p>
+        Para solicitar el servicio, envíe un correo electrónico al equipo Clashrom indicando sus datos.
+      </p>
+
+      <a class="btn"
+         href="mailto:clashrom@outlook.es?subject=Solicitud%20de%20instalación%20Shimboot%20Debian&body=Hola%2C%0A%0AQuisiera%20solicitar%20la%20instalación%20del%20entorno%20Shimboot%20Debian.%0A%0AMis%20datos%20son%3A%0A-%20Nombre%3A%20%0A-%20Curso%3A%20%0A-%20Día%20preferente%20para%20la%20instalación%3A%20%0A%0AConfirmadme%20cuándo%20puedo%20entregar%20el%20USB.%0A%0AGracias.">
+        Enviar solicitud
+      </a>
+    </div>
   </main>
 
   <footer>
-    <span><strong>Clashrom</strong> · Shimboot Debian para Chromebooks del instituto</span>
-    <span>Precio fijo: 5€ · El USB lo trae el alumno · Instalación presencial</span>
+    © Clashrom — Servicio técnico educativo para Chromebooks
   </footer>
 </body>
 </html>
